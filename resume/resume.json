@@ -34,8 +34,8 @@
           "when": "May 2026 to now",
           "where": "Bangalore, India",
           "points": [
-            "Building Headout's **B2B distribution layer**: the API, affiliate and agent channels that other companies use to sell its experiences.",
-            "Built the **[product itineraries API](https://partner.headout.com/docs/api-partner/v2/products/itineraries)**, so partners can show every stop, activity and meal on a trip before anyone books.",
+            "Building Headout's **B2B distribution layer**: the API, affiliate and agent channels that other companies sell through.",
+            "Built the **[product itineraries API](https://partner.headout.com/docs/api-partner/v2/products/itineraries)**, so partners can show every stop, activity and meal on a trip.",
             "Built the internal dashboard for reviewing what partners ask the docs assistant.",
             "Helped move partner sign-in from passwords to email links."
           ]
@@ -48,7 +48,7 @@
           "where": "Bangalore, India",
           "points": [
             "Shipped **Creator Monetary Campaigns** and the **Opportunities Dashboard** end to end: referral campaigns, wallet credits and partner application reviews.",
-            "Automated partner onboarding with a **Salesforce CRM** integration and affiliate terms accepted through **Spotdraft**.",
+            "Automated partner onboarding with a **Salesforce CRM** integration and affiliate terms in **Spotdraft**.",
             "Built **[partner.headout.com/docs](https://partner.headout.com/docs)** with an API playground, an AI assistant and integration guides.",
             "Extended the campaign system to give B2B partners their own campaign URLs."
           ]
@@ -110,7 +110,7 @@
             "url": "https://niduslabs.dev/pane"
           },
           "points": [
-            "Open-source Mac app that shows the Android emulator in a clean window over its gRPC interface, and measures anything on screen."
+            "Open-source Mac app that shows the Android emulator in a clean window and measures anything on screen."
           ]
         },
         {

@@ -28,7 +28,7 @@
 
 #let section(title) = {
   v(0.55em)
-  block(below: 0.6em, width: 100%, stroke: (bottom: 0.5pt), inset: (bottom: 0.32em), text(size: 11.5pt, smallcaps(title)))
+  block(sticky: true, below: 0.6em, width: 100%, stroke: (bottom: 0.5pt), inset: (bottom: 0.32em), text(size: 11.5pt, smallcaps(title)))
 }
 
 #let entry(item) = block(inset: (left: 0.8em), above: 0.78em, below: 0.78em, breakable: false, {
