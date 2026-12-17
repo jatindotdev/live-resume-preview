@@ -19,58 +19,89 @@
 <link rel="preload" href="/fonts/anek-latin-v11-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/site.css">
 <link rel="stylesheet" href="/css/cv.css">
+<link rel="expect" href="#experience" blocking="render">
+<script src="/js/move.js"></script>
 </head>
 <body class="cv">
 <header>
-  <a class="home" href="/"><img src="/images/jatin.webp" width="44" height="44" alt="">Home</a>
+  <a class="home" href="/"><img data-move="photo" src="/images/jatin.webp" width="44" height="44" alt="">Home</a>
   <a class="go" href="/files/jatin-resume.pdf" download="jatin-resume.pdf">Download PDF</a>
 </header>
 <main>
-  <h1 class="wide">Jatin</h1>
+  <!-- Written by resume/build.ts. Edit resume/resume.json. -->
+  <h1 class="wide" data-move="name">Jatin</h1>
+  <p class="summary">Software engineer at Headout. After hours, I design, build and ship my own apps.</p>
   <p class="contact"><a href="mailto:heyjatinn@gmail.com">heyjatinn@gmail.com</a> <a href="https://linkedin.com/in/jatinnkumar">LinkedIn</a> <a href="https://github.com/jatindotdev">GitHub</a></p>
-
   <section aria-labelledby="experience"><h2 id="experience">Experience</h2>
-    <article><p class="when">May 2026 to now<br>Bangalore</p><div><h3>Software Engineer, Headout</h3><p class="with">Kotlin, Spring, PostgreSQL, TypeScript</p>
-      <ul><li>Works on Headout's B2B distribution layer, supporting API, Affiliate, and Agent channels that power third-party sales and integrations.</li></ul></div></article>
-    <article><p class="when">May 2025 to May 2026<br>Bangalore</p><div><h3>Software Engineer Intern, Headout</h3><p class="with">Kotlin, Spring, PostgreSQL, TypeScript</p>
-      <ul><li>Built backend systems with Salesforce CRM integration and automated affiliate Terms &amp; Conditions acceptance through Spotdraft to streamline partner onboarding.</li>
-      <li>Shipped Creator Monetary Campaigns and Opportunities Dashboard end to end, enabling referral campaign launches, wallet credits, and partner application reviews.</li>
-      <li>Built <a href="https://partner.headout.com/docs">partner.headout.com/docs</a> on Mintlify with an API playground, AI assistant, and integration guides; later extended campaign infrastructure to support generic partner campaign URLs for B2B partnerships.</li></ul></div></article>
-    <article><p class="when">Apr 2024 to Apr 2025<br>Remote, US</p><div><h3>SDE Intern, Emendo</h3><p class="with">Node.js, TypeScript, React Native, AWS CDK, Serverless</p>
-      <ul><li>Built a construction-management app in React Native that automated material tracking and ledger updates for contractors.</li>
-      <li>Developed a real-time receipt and document extraction service to automate downstream processing workflows.</li></ul></div></article>
-    <article><p class="when">Sep 2023 to Dec 2023<br>Chennai</p><div><h3>App Development Intern, Climec Labs</h3><p class="with">Flutter, Dart, ESP</p>
-      <ul><li>Built a cross-platform IoT app for air purifiers, supporting device controls, fan-speed changes, and real-time air-quality monitoring.</li></ul></div></article>
+    <article><p class="when"><span>May 2026 to now</span> <span>Bangalore, India</span></p><div><h3>Software Engineer, Headout</h3>
+      <p class="with">Kotlin, Spring, PostgreSQL, TypeScript</p>
+      <ul><li>Building Headout's <strong>B2B distribution layer</strong>: the API, affiliate and agent channels that other companies use to sell its experiences.</li></ul>
+    </div></article>
+    <article><p class="when"><span>May 2025 to May 2026</span> <span>Bangalore, India</span></p><div><h3>Software Engineer Intern, Headout</h3>
+      <p class="with">Kotlin, Spring, PostgreSQL, TypeScript</p>
+      <ul><li>Shipped <strong>Creator Monetary Campaigns</strong> and the <strong>Opportunities Dashboard</strong> end to end: referral campaigns, wallet credits and partner application reviews.</li>
+      <li>Automated partner onboarding with a <strong>Salesforce CRM</strong> integration and affiliate terms accepted through <strong>Spotdraft</strong>.</li>
+      <li>Built <strong><a href="https://partner.headout.com/docs">partner.headout.com/docs</a></strong> with an API playground, an AI assistant and integration guides.</li>
+      <li>Extended the campaign system to give B2B partners their own campaign URLs.</li></ul>
+    </div></article>
+    <article><p class="when"><span>Apr 2024 to Apr 2025</span> <span>Remote, US</span></p><div><h3>SDE Intern, Emendo</h3>
+      <p class="with">Node.js, TypeScript, React Native, AWS CDK, Serverless</p>
+      <ul><li>Built a construction-management app in React Native that tracks materials and updates ledgers for contractors.</li>
+      <li>Built a real-time service that reads receipts and documents and feeds the data to the next step.</li></ul>
+    </div></article>
+    <article><p class="when"><span>Sep 2023 to Dec 2023</span> <span>Chennai, India</span></p><div><h3>App Development Intern, Climec Labs</h3>
+      <p class="with">Flutter, Dart, ESP</p>
+      <ul><li>Built a cross-platform IoT app for air purifiers: device controls, fan speed and live air quality.</li></ul>
+    </div></article>
   </section>
-
-  <section aria-labelledby="projects"><h2 id="projects">Projects</h2>
-    <article><p class="when"><a href="https://github.com/jatindotdev/loop">Source</a></p><div><h3>Loop</h3><p class="with">SwiftUI, SwiftData, Spotify iOS SDK</p>
-      <ul><li>Built an iOS music app for trimmed Spotify clips with custom start and end points stored in SwiftData.</li>
-      <li>Implemented auto-advance, now-playing controls, and URI/link import for a smoother playlist-style flow.</li></ul></div></article>
-    <article><p class="when"><a href="https://github.com/srm-kzilla/kzcms">Source</a></p><div><h3>KzCMS</h3><p class="with">Node.js, TypeScript, AWS S3</p>
-      <ul><li>Co-led CMS development, adding role-based access control and real-time publishing for the club site.</li>
-      <li>Integrated AWS S3 to support scalable digital asset management and media sharing.</li></ul></div></article>
+  <section aria-labelledby="apps-i-ve-made"><h2 id="apps-i-ve-made">Apps I've made</h2>
+    <article><p class="when"><span><a href="https://niduslabs.dev/splito">niduslabs.dev/splito</a></span></p><div><h3>Splito</h3>
+      <p class="with">React Native, Expo, Hono, Cloudflare Workers, PostgreSQL</p>
+      <ul><li>Designed, built and launched an expense-splitting app for iOS, now on the App Store. Passkey sign-in, and groups settle in the fewest payments.</li>
+      <li>Cut adding a group expense from 24 database trips to 10, with the count pinned by tests.</li></ul>
+    </div></article>
+    <article><p class="when"><span><a href="https://niduslabs.dev/drop">niduslabs.dev/drop</a></span></p><div><h3>Drop</h3>
+      <p class="with">Swift, AppKit, SwiftUI</p>
+      <ul><li>Open-source Mac app that installs apps straight from a .dmg, by reading the disk image instead of mounting it. <strong>Firefox takes 1.4 s, against 11.4 s by mounting and copying</strong> (median of 5 runs, M3 Pro).</li></ul>
+    </div></article>
+    <article><p class="when"><span><a href="https://niduslabs.dev/pane">niduslabs.dev/pane</a></span></p><div><h3>Pane</h3>
+      <p class="with">Swift 6, gRPC</p>
+      <ul><li>Open-source Mac app that shows the Android emulator in a clean window over its gRPC interface, and measures anything on screen.</li></ul>
+    </div></article>
+    <article><p class="when"><span><a href="https://niduslabs.dev/device">niduslabs.dev/device</a></span></p><div><h3>Device</h3>
+      <p class="with">Go, XCTest</p>
+      <ul><li>Open-source CLI that gives coding agents a phone. <strong>Taps and confirms the result in 0.56 s on Android and 0.94 s on iOS</strong> (median of 20 runs).</li></ul>
+    </div></article>
+    <article><p class="when"><span><a href="https://github.com/jatindotdev/keys">github.com/jatindotdev/keys</a></span></p><div><h3>Keys</h3>
+      <p class="with">TypeScript, React, Hono, Cloudflare Workers</p>
+      <ul><li>Self-hosted, end-to-end encrypted vault for developer credentials, with passkey unlock and a command line tool.</li></ul>
+    </div></article>
+    <article><p class="when"><span><a href="https://github.com/jatindotdev/express-drizzle-postgres-starter">github.com/jatindotdev</a></span></p><div><h3>Express starter</h3>
+      <p class="with">TypeScript, Express, Drizzle, PostgreSQL</p>
+      <ul><li>A starter template for REST APIs, with more than 70 stars on GitHub.</li></ul>
+    </div></article>
   </section>
-
   <section aria-labelledby="skills"><h2 id="skills">Skills</h2>
     <dl>
-      <div><dt>Languages</dt><dd>TypeScript, JavaScript, Kotlin, Dart, Python, Go, SQL, C and C++</dd></div>
-      <div><dt>Frameworks</dt><dd>React, Next.js, Flutter, React Native</dd></div>
-      <div><dt>Cloud</dt><dd>Node.js, AWS CDK and AWS SDK (S3, EC2, SQS, SNS, RDS), Docker, Linux Servers, Nginx</dd></div>
-      <div><dt>Databases</dt><dd>MongoDB, PostgreSQL, MySQL, Supabase, Firebase</dd></div>
-      <div><dt>Tools</dt><dd>Git, VS Code, Xcode</dd></div>
+      <div><dt>Languages</dt><dd>TypeScript, JavaScript, Kotlin, Swift, Go, Dart, Python, SQL, C and C++</dd></div>
+      <div><dt>Frameworks</dt><dd>Spring, React, Next.js, React Native, Expo, SwiftUI, Flutter, Hono</dd></div>
+      <div><dt>Cloud</dt><dd>Cloudflare Workers, AWS (CDK, S3, EC2, SQS, SNS, RDS), Docker, Linux servers, Nginx</dd></div>
+      <div><dt>Databases</dt><dd>PostgreSQL, MySQL, MongoDB, Supabase, Firebase</dd></div>
     </dl>
   </section>
-
-  <section aria-labelledby="more"><h2 id="more">Leadership and prizes</h2>
-    <article><p class="when">2022 to 2024</p><div><h3>Associate Technical Lead, SRMKZILLA, GDSC SRM</h3><p>Led technical projects, mentored developers, and helped ship internal tools and club platforms for student developer communities.</p></div></article>
-    <article><p class="when">Innerve, AIT, Pune</p><div><h3>Top five in India</h3><p>Educative.AI, an EduTech product.</p></div></article>
-    <article><p class="when">Hacknova</p><div><h3>Second place</h3><p>Newton School Coding Club. A prize pool of ₹10,000.</p></div></article>
+  <section aria-labelledby="leadership-and-prizes"><h2 id="leadership-and-prizes">Leadership and prizes</h2>
+    <dl>
+      <div><dt>SRMKZILLA, GDSC SRM</dt><dd>Associate Technical Lead, 2022 to 2024. Led technical projects, mentored developers, and helped ship club platforms.</dd></div>
+      <div><dt>Innerve, AIT, Pune</dt><dd>Top five in India at the finals, with Educative.AI, an EduTech product.</dd></div>
+      <div><dt>Hacknova, Newton School</dt><dd>Second place, with a prize pool of ₹10,000.</dd></div>
+    </dl>
   </section>
-
   <section aria-labelledby="education"><h2 id="education">Education</h2>
-    <article><p class="when">Sep 2022 to May 2026<br>Chennai</p><div><h3>SRM Institute of Science and Technology</h3><p>B.Tech in Computer Science and Engineering</p></div></article>
+    <article><p class="when"><span>Sep 2022 to May 2026</span> <span>Chennai, India</span></p><div><h3>SRM Institute of Science and Technology</h3>
+      <p>B.Tech in Computer Science and Engineering</p>
+    </div></article>
   </section>
+  <!-- End of the written part. -->
 </main>
 </body>
 </html>

@@ -15,7 +15,7 @@ Bun.serve({
     for (const file of files) {
       if (!(await file.exists())) continue;
       const headers = new Headers(config.headers[0].headers.map(({ key, value }) => [key, value]));
-      headers.set("Cache-Control", "no-store");
+      headers.set("Cache-Control", "no-cache");
       return new Response(file, { headers });
     }
     return new Response("Not found", { status: 404 });

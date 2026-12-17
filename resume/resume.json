@@ -1,0 +1,198 @@
+{
+  "name": "Jatin",
+  "description": "Software engineer at Headout, in Bangalore.",
+  "summary": "Software engineer at Headout. After hours, I design, build and ship my own apps.",
+  "links": [
+    {
+      "label": "jatinkumar.dev",
+      "url": "https://jatinkumar.dev",
+      "web": false
+    },
+    {
+      "label": "heyjatinn@gmail.com",
+      "url": "mailto:heyjatinn@gmail.com"
+    },
+    {
+      "label": "linkedin.com/in/jatinnkumar",
+      "short": "LinkedIn",
+      "url": "https://linkedin.com/in/jatinnkumar"
+    },
+    {
+      "label": "github.com/jatindotdev",
+      "short": "GitHub",
+      "url": "https://github.com/jatindotdev"
+    }
+  ],
+  "sections": [
+    {
+      "title": "Experience",
+      "entries": [
+        {
+          "title": "Software Engineer",
+          "place": "Headout",
+          "with": "Kotlin, Spring, PostgreSQL, TypeScript",
+          "when": "May 2026 to now",
+          "where": "Bangalore, India",
+          "points": [
+            "Building Headout's **B2B distribution layer**: the API, affiliate and agent channels that other companies use to sell its experiences."
+          ]
+        },
+        {
+          "title": "Software Engineer Intern",
+          "place": "Headout",
+          "with": "Kotlin, Spring, PostgreSQL, TypeScript",
+          "when": "May 2025 to May 2026",
+          "where": "Bangalore, India",
+          "points": [
+            "Shipped **Creator Monetary Campaigns** and the **Opportunities Dashboard** end to end: referral campaigns, wallet credits and partner application reviews.",
+            "Automated partner onboarding with a **Salesforce CRM** integration and affiliate terms accepted through **Spotdraft**.",
+            "Built **[partner.headout.com/docs](https://partner.headout.com/docs)** with an API playground, an AI assistant and integration guides.",
+            "Extended the campaign system to give B2B partners their own campaign URLs."
+          ]
+        },
+        {
+          "title": "SDE Intern",
+          "place": "Emendo",
+          "with": "Node.js, TypeScript, React Native, AWS CDK, Serverless",
+          "when": "Apr 2024 to Apr 2025",
+          "where": "Remote, US",
+          "points": [
+            "Built a construction-management app in React Native that tracks materials and updates ledgers for contractors.",
+            "Built a real-time service that reads receipts and documents and feeds the data to the next step."
+          ]
+        },
+        {
+          "title": "App Development Intern",
+          "place": "Climec Labs",
+          "with": "Flutter, Dart, ESP",
+          "when": "Sep 2023 to Dec 2023",
+          "where": "Chennai, India",
+          "points": [
+            "Built a cross-platform IoT app for air purifiers: device controls, fan speed and live air quality."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Apps I've made",
+      "entries": [
+        {
+          "title": "Splito",
+          "with": "React Native, Expo, Hono, Cloudflare Workers, PostgreSQL",
+          "link": {
+            "label": "niduslabs.dev/splito",
+            "url": "https://niduslabs.dev/splito"
+          },
+          "points": [
+            "Designed, built and launched an expense-splitting app for iOS, now on the App Store. Passkey sign-in, and groups settle in the fewest payments.",
+            "Cut adding a group expense from 24 database trips to 10, with the count pinned by tests."
+          ]
+        },
+        {
+          "title": "Drop",
+          "with": "Swift, AppKit, SwiftUI",
+          "link": {
+            "label": "niduslabs.dev/drop",
+            "url": "https://niduslabs.dev/drop"
+          },
+          "points": [
+            "Open-source Mac app that installs apps straight from a .dmg, by reading the disk image instead of mounting it. **Firefox takes 1.4 s, against 11.4 s by mounting and copying** (median of 5 runs, M3 Pro)."
+          ]
+        },
+        {
+          "title": "Pane",
+          "with": "Swift 6, gRPC",
+          "link": {
+            "label": "niduslabs.dev/pane",
+            "url": "https://niduslabs.dev/pane"
+          },
+          "points": [
+            "Open-source Mac app that shows the Android emulator in a clean window over its gRPC interface, and measures anything on screen."
+          ]
+        },
+        {
+          "title": "Device",
+          "with": "Go, XCTest",
+          "link": {
+            "label": "niduslabs.dev/device",
+            "url": "https://niduslabs.dev/device"
+          },
+          "points": [
+            "Open-source CLI that gives coding agents a phone. **Taps and confirms the result in 0.56 s on Android and 0.94 s on iOS** (median of 20 runs)."
+          ]
+        },
+        {
+          "title": "Keys",
+          "with": "TypeScript, React, Hono, Cloudflare Workers",
+          "link": {
+            "label": "github.com/jatindotdev/keys",
+            "url": "https://github.com/jatindotdev/keys"
+          },
+          "points": [
+            "Self-hosted, end-to-end encrypted vault for developer credentials, with passkey unlock and a command line tool."
+          ]
+        },
+        {
+          "title": "Express starter",
+          "with": "TypeScript, Express, Drizzle, PostgreSQL",
+          "link": {
+            "label": "github.com/jatindotdev",
+            "url": "https://github.com/jatindotdev/express-drizzle-postgres-starter"
+          },
+          "points": [
+            "A starter template for REST APIs, with more than 70 stars on GitHub."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Skills",
+      "facts": [
+        {
+          "label": "Languages",
+          "text": "TypeScript, JavaScript, Kotlin, Swift, Go, Dart, Python, SQL, C and C++"
+        },
+        {
+          "label": "Frameworks",
+          "text": "Spring, React, Next.js, React Native, Expo, SwiftUI, Flutter, Hono"
+        },
+        {
+          "label": "Cloud",
+          "text": "Cloudflare Workers, AWS (CDK, S3, EC2, SQS, SNS, RDS), Docker, Linux servers, Nginx"
+        },
+        {
+          "label": "Databases",
+          "text": "PostgreSQL, MySQL, MongoDB, Supabase, Firebase"
+        }
+      ]
+    },
+    {
+      "title": "Leadership and prizes",
+      "facts": [
+        {
+          "label": "SRMKZILLA, GDSC SRM",
+          "text": "Associate Technical Lead, 2022 to 2024. Led technical projects, mentored developers, and helped ship club platforms."
+        },
+        {
+          "label": "Innerve, AIT, Pune",
+          "text": "Top five in India at the finals, with Educative.AI, an EduTech product."
+        },
+        {
+          "label": "Hacknova, Newton School",
+          "text": "Second place, with a prize pool of ₹10,000."
+        }
+      ]
+    },
+    {
+      "title": "Education",
+      "entries": [
+        {
+          "title": "SRM Institute of Science and Technology",
+          "when": "Sep 2022 to May 2026",
+          "where": "Chennai, India",
+          "detail": "B.Tech in Computer Science and Engineering"
+        }
+      ]
+    }
+  ]
+}

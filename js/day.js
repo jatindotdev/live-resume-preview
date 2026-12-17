@@ -17,6 +17,8 @@
   const SPIN_DECAY_PER_MS = 0.004;
   const SPIN_FASTEST = 0.012;
   const SPIN_STOPS_BELOW = 0.0002;
+  const TAP_MS = 170;
+  const WORDS_MS = 260;
   const GUIDE_WAITS_MS = 350;
   const GUIDE_ARRIVES_MS = 950;
   const GUIDE_PRESSES_MS = 220;
@@ -102,7 +104,10 @@
   }
 
   // The first frame is already where the opening turn starts, so the sky never jumps.
-  let hour = wrap(bangalore().hour - (reduced.matches ? 0 : OPENING_HOURS));
+  const arrival = performance.getEntriesByType("navigation")[0]?.type;
+  const fromResume = arrival === "back_forward" || (arrival === "navigate" && document.referrer.startsWith(location.origin));
+  const opens = !reduced.matches && !fromResume;
+  let hour = wrap(bangalore().hour - (opens ? OPENING_HOURS : 0));
   let live = true;
   let frame = 0;
   let parts = null;
@@ -119,7 +124,10 @@
     const now = clock(hour);
     const what = doing(hour, bangalore().weekend);
     parts.time.textContent = now;
-    parts.doing.textContent = what;
+    if (parts.doing.textContent !== what) {
+      parts.doing.textContent = what;
+      if (!reduced.matches) parts.doing.animate({ opacity: [0, 1], translate: ["0 0.5em", "0 0"] }, { duration: WORDS_MS, easing: "ease-out" });
+    }
     parts.dial.setAttribute("aria-valuenow", hour.toFixed(2));
     parts.dial.setAttribute("aria-valuetext", `${now} in Bangalore. ${what}`);
     // The cursor sits on the side of the sun or moon with more room for its words.
@@ -291,15 +299,21 @@
     });
   }
 
-  // Each app picture is a pair of real captures. The button swaps them.
+  // Each app picture is a pair of real captures. The button taps the picture, then shows the second one.
   function wirePictures() {
     for (const button of document.querySelectorAll("[data-swap]")) {
       const picture = document.getElementById(button.dataset.swap);
-      const [before, after] = [button.textContent, button.dataset.after];
+      const words = button.querySelectorAll(".flip > span");
       button.hidden = false;
       button.addEventListener("click", () => {
-        const on = picture.toggleAttribute("data-on");
-        button.querySelector("[data-label]").textContent = on ? after : before.trim();
+        const on = button.toggleAttribute("data-on");
+        words.forEach((word, i) => word.setAttribute("aria-hidden", String(on === (i === 0))));
+        picture.toggleAttribute("data-back", !on);
+        picture.removeAttribute("data-tap");
+        // Reading the size restarts the tap when the button is pressed again quickly.
+        void picture.offsetWidth;
+        picture.setAttribute("data-tap", "");
+        setTimeout(() => picture.toggleAttribute("data-on", button.hasAttribute("data-on")), reduced.matches ? 0 : TAP_MS);
       });
     }
   }
@@ -325,8 +339,11 @@
       backToNow();
     });
     const now = bangalore().hour;
-    if (scrollY < innerHeight / 2 && !document.hidden) turn(now - OPENING_HOURS, OPENING_HOURS, OPENING_MS, showGuide, easeGently);
-    else set(now);
+    if (opens && scrollY < innerHeight / 2 && !document.hidden) turn(now - OPENING_HOURS, OPENING_HOURS, OPENING_MS, showGuide, easeGently);
+    else {
+      set(now);
+      showGuide();
+    }
     const followClock = () => {
       if (live && !frame) set(bangalore().hour);
     };

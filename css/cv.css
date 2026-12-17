@@ -26,11 +26,16 @@
 .cv .home img {
   border-radius: 50%;
 }
-.cv .home:hover {
-  text-decoration: underline;
+.cv .home img {
+  transition: scale 260ms var(--ease);
+}
+.cv .home:hover img {
+  scale: 1.12;
+}
+.cv .go {
+  --rise: var(--ink);
 }
 .cv .go:hover {
-  background: var(--ink);
   color: var(--white);
 }
 .cv main {
@@ -39,6 +44,17 @@
 .cv h1 {
   font-size: clamp(3.5rem, 11vw, 7rem);
   margin-left: -0.04em;
+  width: fit-content;
+}
+.cv .when span {
+  display: block;
+}
+.cv .summary {
+  margin-top: var(--s3);
+  max-width: 30em;
+  font-size: 1.375rem;
+  line-height: 1.35;
+  text-wrap: pretty;
 }
 .cv .contact {
   margin-top: var(--s3);
@@ -71,7 +87,7 @@
 .cv article,
 .cv dl div {
   display: grid;
-  grid-template-columns: 13rem 1fr;
+  grid-template-columns: 14.5rem 1fr;
   gap: var(--s4);
   margin-top: var(--s4);
 }
@@ -107,8 +123,14 @@
   .cv article:first-of-type {
     margin-top: var(--s4);
   }
-  .cv .when br {
-    display: none;
+  .cv .when span {
+    display: inline;
+  }
+  .cv .when {
+    display: flex;
+  }
+  .cv .when span + span::before {
+    content: ",\00a0";
   }
   .cv dl div {
     grid-template-columns: 1fr;
@@ -119,4 +141,12 @@
   .cv header {
     display: none;
   }
+}
+
+.cv .contact a,
+.cv .when a {
+  --line: calc(50% + 0.72em);
+}
+.cv .home {
+  background: none;
 }

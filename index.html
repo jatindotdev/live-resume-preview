@@ -25,6 +25,9 @@
 <link rel="preload" href="/fonts/anek-latin-v11-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/images/jatin.webp" as="image" type="image/webp">
 <link rel="stylesheet" href="/css/site.css">
+<link rel="expect" href="#made" blocking="render">
+<link rel="prefetch" href="/cv">
+<script src="/js/move.js"></script>
 <script src="/js/day.js"></script>
 </head>
 <body>
@@ -46,15 +49,15 @@
         <li class="end" style="--at:6">6</li><li style="--at:7">7</li><li style="--at:8">8</li><li style="--at:9">9</li><li style="--at:10">10</li><li style="--at:11">11</li><li style="--at:12">12</li><li style="--at:13">1</li><li style="--at:14">2</li><li style="--at:15">3</li><li style="--at:16">4</li><li style="--at:17">5</li><li class="end" style="--at:18">6</li>
       </ul>
       <div class="orbit" data-orbit>
-        <div class="body sun" data-body></div>
-        <div class="body moon" data-body><img src="/images/jatin.webp" width="667" height="667" alt="" draggable="false"></div>
+        <div class="body sun" data-body data-move="photo"></div>
+        <div class="body moon" data-body data-move="photo"><img src="/images/jatin.webp" width="667" height="667" alt="" draggable="false"></div>
         <div class="guide" data-guide hidden aria-hidden="true"><div class="hand"><i class="finger"></i><svg class="arrow" viewBox="0 0 32 32" width="38" height="38"><path d="M6.2 3.4 27 13.1c1.7.8 1.5 3.2-.3 3.7l-8.3 2.2a2 2 0 0 0-1.4 1.3l-2.7 8.1c-.6 1.8-3.1 1.9-3.8.1L3.5 6.1C2.800 4.400 4.500 2.600 6.200 3.400Z"/></svg><span class="tag">Drag me</span></div></div>
       </div>
     </div>
   </div>
 
   <div class="intro">
-    <h1 class="wide">Jatin</h1>
+    <h1 class="wide" data-move="name">Jatin</h1>
     <p><span class="by-day">By day, software engineer at Headout.</span> <span class="by-night">By night, small apps of my own.</span></p>
   </div>
 
@@ -84,29 +87,29 @@
     </article>
 
     <article class="app window drop" style="--lot:#3f6b3b">
-      <div class="stand"><div class="shot" id="drop-shot"><img loading="lazy" src="/images/apps/drop-ready.webp" width="800" height="504" alt="Drop offering to install Pane"><img loading="lazy" src="/images/apps/drop-done.webp" width="800" height="504" alt="Drop after installing Pane in Applications"></div></div>
+      <div class="stand"><div class="shot" id="drop-shot" style="--x:87%;--y:87%;--x2:9%"><img loading="lazy" src="/images/apps/drop-ready.webp" width="800" height="504" alt="Drop offering to install Pane"><img loading="lazy" src="/images/apps/drop-done.webp" width="800" height="504" alt="Drop after installing Pane in Applications"></div></div>
       <div class="about">
         <div class="title"><img src="/images/apps/drop-icon.png" width="168" height="168" alt=""><h3>Drop</h3></div>
         <p>Installs a Mac app straight from its .dmg. No mounting, no dragging, no ejecting.</p>
-        <div class="links"><button type="button" data-swap="drop-shot" data-after="Undo" hidden><span data-label>Press Install</span></button><a href="https://niduslabs.dev/drop">Get Drop</a></div>
+        <div class="links"><button type="button" data-swap="drop-shot" hidden><span class="flip"><span>Press Install</span><span aria-hidden="true">Undo</span></span></button><a href="https://niduslabs.dev/drop">Get Drop</a></div>
       </div>
     </article>
 
     <article class="app phone" style="--lot:#1f7a66">
-      <div class="stand"><div class="shot" id="pane-shot"><img loading="lazy" src="/images/apps/pane-plain@2x.webp" srcset="/images/apps/pane-plain@2x.webp 2x, /images/apps/pane-plain@3x.webp 3x" width="250" height="440" alt="An Android emulator inside a Pane window"><img loading="lazy" src="/images/apps/pane-inspect@2x.webp" srcset="/images/apps/pane-inspect@2x.webp 2x, /images/apps/pane-inspect@3x.webp 3x" width="250" height="440" alt="Pane measuring a row on the emulator's screen"></div></div>
+      <div class="stand"><div class="shot" id="pane-shot" style="--x:50%;--y:79%"><img loading="lazy" src="/images/apps/pane-plain@2x.webp" srcset="/images/apps/pane-plain@2x.webp 2x, /images/apps/pane-plain@3x.webp 3x" width="250" height="440" alt="An Android emulator inside a Pane window"><img loading="lazy" src="/images/apps/pane-inspect@2x.webp" srcset="/images/apps/pane-inspect@2x.webp 2x, /images/apps/pane-inspect@3x.webp 3x" width="250" height="440" alt="Pane measuring a row on the emulator's screen"></div></div>
       <div class="about">
         <div class="title"><img src="/images/apps/pane-icon.png" width="168" height="168" alt=""><h3>Pane</h3></div>
         <p>The Android emulator in a clean Mac window. It measures anything on the screen.</p>
-        <div class="links"><button type="button" data-swap="pane-shot" data-after="Stop measuring" hidden><span data-label>Measure a row</span></button><a href="https://niduslabs.dev/pane">Get Pane</a></div>
+        <div class="links"><button type="button" data-swap="pane-shot" hidden><span class="flip"><span>Measure a row</span><span aria-hidden="true">Stop measuring</span></span></button><a href="https://niduslabs.dev/pane">Get Pane</a></div>
       </div>
     </article>
 
     <article class="app phone" style="--lot:#0b3fdc">
-      <div class="stand"><div class="shot bare" id="device-shot"><img loading="lazy" src="/images/apps/device-off@2x.webp" srcset="/images/apps/device-off@2x.webp 2x, /images/apps/device-off@3x.webp 3x" width="250" height="440" alt="iOS Settings with a switch off"><img loading="lazy" src="/images/apps/device-on@2x.webp" srcset="/images/apps/device-on@2x.webp 2x, /images/apps/device-on@3x.webp 3x" width="250" height="440" alt="The same switch, turned on"></div></div>
+      <div class="stand"><div class="shot bare" id="device-shot" style="--x:84%;--y:48.5%"><img loading="lazy" src="/images/apps/device-off@2x.webp" srcset="/images/apps/device-off@2x.webp 2x, /images/apps/device-off@3x.webp 3x" width="250" height="440" alt="iOS Settings with a switch off"><img loading="lazy" src="/images/apps/device-on@2x.webp" srcset="/images/apps/device-on@2x.webp 2x, /images/apps/device-on@3x.webp 3x" width="250" height="440" alt="The same switch, turned on"></div></div>
       <div class="about">
         <div class="title"><img src="/images/apps/device-icon.svg" width="168" height="168" alt=""><h3>Device</h3></div>
         <p>Gives a coding agent a phone. One small CLI that taps, types and scrolls simulators.</p>
-        <div class="links"><button type="button" data-swap="device-shot" data-after="Tap it back" hidden><span data-label>Tap the switch</span></button><a href="https://niduslabs.dev/device">Get Device</a></div>
+        <div class="links"><button type="button" data-swap="device-shot" hidden><span class="flip"><span>Tap the switch</span><span aria-hidden="true">Tap it back</span></span></button><a href="https://niduslabs.dev/device">Get Device</a></div>
       </div>
     </article>
 

@@ -83,10 +83,40 @@ img {
   height: auto;
 }
 
-a {
+/* Every link carries its own line. Pointing at it draws the line again from the left. */
+a,
+.turn button,
+.links button {
   color: inherit;
-  text-underline-offset: 0.2em;
-  text-decoration-thickness: 2px;
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 var(--line, 100%) / 100% 2px;
+  transition:
+    background-size 320ms var(--ease),
+    opacity 120ms var(--ease);
+}
+a:active,
+.turn button:active,
+.links button:active {
+  opacity: 0.65;
+}
+@media (hover: hover) {
+  :is(a, .turn button, .links button):not(.go, .skip, .home, .bar a):hover {
+    animation: redraw 420ms var(--ease);
+  }
+}
+@keyframes redraw {
+  0% {
+    background-position-x: 100%;
+    background-size: 100% 2px;
+  }
+  45% {
+    background-position-x: 100%;
+    background-size: 0 2px;
+  }
+  46% {
+    background-position-x: 0;
+    background-size: 0 2px;
+  }
 }
 
 button {
@@ -99,6 +129,12 @@ button {
   outline: 3px solid currentColor;
   outline-offset: 4px;
   border-radius: 6px;
+  animation: focus-in 180ms var(--ease);
+}
+@keyframes focus-in {
+  from {
+    outline-offset: 10px;
+  }
 }
 
 .skip {
@@ -109,6 +145,7 @@ button {
   padding: var(--s2) var(--s3);
   background: var(--white);
   color: var(--ink);
+  transition: top 200ms var(--ease);
 }
 .skip:focus {
   top: var(--s2);
@@ -157,10 +194,11 @@ button {
   display: inline-flex;
   align-items: center;
   min-height: var(--tap);
-  text-decoration: none;
+  --line: calc(50% + 0.72em);
+  background-size: 0 2px;
 }
-.bar a:hover {
-  text-decoration: underline;
+.bar a:is(:hover, :focus-visible) {
+  background-size: 100% 2px;
 }
 .bar nav {
   display: flex;
@@ -199,6 +237,7 @@ button {
   translate: calc(cos(var(--turn)) * var(--rx) * -1) calc(sin(var(--turn)) * var(--ry) * -1);
   cursor: grab;
   touch-action: none;
+  transition: scale 260ms var(--ease);
   user-select: none;
   -webkit-user-select: none;
 }
@@ -221,6 +260,7 @@ button {
   scale: 1.07;
 }
 [data-dragging] .body {
+  scale: 1.05;
   cursor: grabbing;
 }
 .sun {
@@ -246,6 +286,9 @@ button {
   top: 100%;
   translate: calc(cos(var(--turn)) * var(--rx) * -1) calc(sin(var(--turn)) * var(--ry) * -1);
   pointer-events: none;
+}
+[data-moving] .guide {
+  visibility: hidden;
 }
 [data-part="night"] .guide {
   --half: 180deg;
@@ -365,6 +408,8 @@ button {
   pointer-events: none;
 }
 .intro h1 {
+  width: fit-content;
+  margin-inline: auto;
   font-size: clamp(4rem, min(11.2vw, 18.6svh), 13rem);
 }
 .intro p {
@@ -422,13 +467,13 @@ button {
 .turn button {
   padding: 0;
   border: 0;
-  background: none;
   font-weight: 620;
   color: var(--sun);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-  text-decoration-thickness: 2px;
   position: relative;
+  transition:
+    opacity 260ms var(--ease),
+    translate 260ms var(--ease),
+    visibility 260ms;
 }
 .turn button::after {
   content: "";
@@ -436,6 +481,8 @@ button {
   inset: -10px -8px;
 }
 .turn[data-live="true"] button {
+  opacity: 0;
+  translate: -10px 0;
   visibility: hidden;
 }
 
@@ -446,20 +493,96 @@ button {
   min-height: 56px;
   padding: 0 28px;
   border-radius: 28px;
-  background: var(--sun);
+  background: none;
   color: var(--ink);
   font-weight: 700;
   font-stretch: 108%;
-  text-decoration: none;
   white-space: nowrap;
-  transition: background-color 160ms var(--ease);
+  position: relative;
+  isolation: isolate;
+  transition: color 200ms var(--ease);
 }
-.go:hover {
-  background: var(--white);
+/* The faces move and the button stays still, so its edges never slip from under the pointer. */
+.go::before,
+.go::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--sun);
+  transition:
+    scale 240ms var(--ease),
+    clip-path 420ms var(--ease);
+}
+.go::after {
+  background: var(--rise, var(--white));
+  clip-path: circle(0 at 50% 130%);
+}
+.go:is(:hover, :focus-visible)::before,
+.go:is(:hover, :focus-visible)::after {
+  scale: 1.04;
+}
+.go:hover::after {
+  clip-path: circle(130% at 50% 130%);
+}
+.go:active {
+  opacity: 1;
+}
+.go:active::before,
+.go:active::after {
+  scale: 0.96;
 }
 .go:focus-visible {
   outline-color: var(--white);
   border-radius: 28px;
+}
+
+/* Between the home page and the résumé. js/move.js names what travels. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 620ms;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.1, 1);
+}
+::view-transition-group(name),
+::view-transition-group(photo) {
+  z-index: 2;
+}
+html:active-view-transition-type(to-cv)::view-transition-old(root),
+html:active-view-transition-type(to-home)::view-transition-new(root) {
+  animation-name: stay;
+  mix-blend-mode: normal;
+}
+html:active-view-transition-type(to-cv)::view-transition-new(root) {
+  animation-name: sheet-up;
+  mix-blend-mode: normal;
+}
+html:active-view-transition-type(to-home)::view-transition-old(root) {
+  z-index: 1;
+  animation-name: sheet-down;
+  mix-blend-mode: normal;
+}
+@keyframes stay {
+  from,
+  to {
+    opacity: 1;
+  }
+}
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes sheet-down {
+  to {
+    transform: translateY(100%);
+  }
 }
 
 /* After hours */
@@ -513,14 +636,68 @@ button {
   border-radius: 28px 28px 0 0;
 }
 .shot {
+  position: relative;
   display: grid;
+  transition: translate 420ms var(--ease);
+}
+.title img {
+  transition:
+    scale 320ms var(--ease),
+    rotate 320ms var(--ease);
+}
+@media (hover: hover) {
+  .app:hover .shot {
+    translate: 0 -10px;
+  }
+  .app.keys:hover .shot {
+    translate: 0 10px;
+  }
+  .app:hover .title img {
+    scale: 1.1;
+    rotate: -5deg;
+  }
+}
+/* A fingertip lands where the app is really pressed. */
+.shot::after {
+  content: "";
+  position: absolute;
+  left: var(--x, 50%);
+  top: var(--y, 50%);
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  border: 3px solid var(--white);
+  border-radius: 50%;
+  background: rgb(255 210 31 / 0.55);
+  opacity: 0;
+  pointer-events: none;
+}
+.shot[data-back]::after {
+  left: var(--x2, var(--x, 50%));
+}
+.shot[data-tap]::after {
+  animation: tap 560ms var(--ease);
+}
+@keyframes tap {
+  0% {
+    opacity: 0;
+    scale: 1.6;
+  }
+  30% {
+    opacity: 1;
+    scale: 0.8;
+  }
+  100% {
+    opacity: 0;
+    scale: 1.5;
+  }
 }
 .shot img {
   grid-area: 1 / 1;
 }
 .shot img + img {
   opacity: 0;
-  transition: opacity 160ms var(--ease);
+  transition: opacity 240ms var(--ease);
 }
 .shot[data-on] img + img {
   opacity: 1;
@@ -541,7 +718,9 @@ button {
 }
 .keys .shot {
   width: calc(100% - 48px);
-  height: calc(100% - 48px);
+  height: calc(100% - 28px);
+  translate: 0 20px;
+  align-self: end;
   justify-self: end;
   border-radius: 16px 0 0;
   overflow: clip;
@@ -592,14 +771,48 @@ button {
   min-height: var(--tap);
   font-weight: 620;
 }
+.links a,
+.links button,
+.log p a,
+.hi li a {
+  --line: calc(50% + 0.72em);
+}
 .links button {
   padding: 0;
   border: 0;
-  background: none;
   color: var(--sun);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-  text-decoration-thickness: 2px;
+}
+/* Both words share one cell, so the links beside them never move. */
+.flip {
+  display: inline-grid;
+  overflow: clip;
+  overflow-clip-margin: 2px;
+  text-align: left;
+}
+.links button:has(.flip),
+.links button:has(.flip):hover {
+  animation: none;
+  background: none;
+}
+.links button:hover .flip > span {
+  animation: redraw 420ms var(--ease);
+}
+.flip > span {
+  grid-area: 1 / 1;
+  justify-self: start;
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 calc(50% + 0.72em) / 100% 2px;
+  transition:
+    translate 300ms var(--ease),
+    opacity 220ms var(--ease);
+}
+.flip > span[aria-hidden="true"] {
+  opacity: 0;
+}
+.flip > span:last-child[aria-hidden="true"] {
+  translate: 0 100%;
+}
+.flip > span:first-child[aria-hidden="true"] {
+  translate: 0 -100%;
 }
 .links [hidden] {
   display: none;
@@ -771,12 +984,12 @@ button {
   }
   .intro h1 {
     font-size: clamp(4rem, 25vw, 9rem);
-    margin-left: -0.04em;
+    margin-inline: -0.04em auto;
   }
   .intro p {
     font-size: clamp(1.25rem, 5.6vw, 2rem);
   }
-  .go {
+  .hero .go {
     grid-area: 4 / 1;
     z-index: 2;
     margin: 0 var(--gutter) var(--s4);
@@ -888,6 +1101,9 @@ button {
     padding-left: var(--gutter);
   }
   .intro h1 {
+    margin-inline: 0 auto;
+  }
+  .intro h1 {
     font-size: min(12vw, 27svh);
   }
   .intro p {
@@ -905,11 +1121,17 @@ button {
   *,
   *::before,
   *::after {
+    animation: none !important;
     transition: none !important;
   }
 }
 
 @media (forced-colors: active) {
+  a:not(.go),
+  .links button,
+  .turn button {
+    text-decoration: underline;
+  }
   .body,
   .go {
     border: 2px solid ButtonText;

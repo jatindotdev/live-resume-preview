@@ -1,3 +1,6 @@
 README.md
-files/jatin-resume.tex
 serve.ts
+resume/
+package.json
+bun.lock
+node_modules/
