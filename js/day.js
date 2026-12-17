@@ -5,7 +5,9 @@
   const SUNRISE = 6;
   const SUNSET = 18;
   const WORK_STARTS = 10;
-  const WORK_ENDS = 19;
+  const WORK_ENDS = 18;
+  const SLEEP_STARTS = 2;
+  const SLEEP_ENDS = 8.5;
   const KEY_STEP = 0.25;
   const PAGE_STEP = 1;
   const CLOCK_REFRESH_MS = 10_000;
@@ -93,8 +95,8 @@
   }
 
   function doing(hour, weekend) {
-    if (hour >= 1 && hour < 8) return "Probably asleep.";
-    if (!weekend && hour >= 8 && hour < WORK_STARTS) return "Probably not at my desk yet.";
+    if (hour >= SLEEP_STARTS && hour < SLEEP_ENDS) return "Probably asleep.";
+    if (!weekend && hour >= SLEEP_ENDS && hour < WORK_STARTS) return "Probably not at my desk yet.";
     if (!weekend && hour >= WORK_STARTS && hour < WORK_ENDS) return "Probably at work.";
     return "Probably making an app.";
   }
