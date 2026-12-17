@@ -9,7 +9,7 @@
   const KEY_STEP = 0.25;
   const PAGE_STEP = 1;
   const CLOCK_REFRESH_MS = 10_000;
-  const OPENING_MS = 3400;
+  const OPENING_MS = 2400;
   const OPENING_HOURS = 12;
   const SETTLE_MS = 700;
   const SPIN_DECAY_PER_MS = 0.004;
