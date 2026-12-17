@@ -15,6 +15,13 @@
   const SPIN_DECAY_PER_MS = 0.004;
   const SPIN_FASTEST = 0.012;
   const SPIN_STOPS_BELOW = 0.0002;
+  const GUIDE_WAITS_MS = 350;
+  const GUIDE_ARRIVES_MS = 950;
+  const GUIDE_PRESSES_MS = 220;
+  const GUIDE_DRAG_HOURS = 2.2;
+  const GUIDE_DRAG_MS = 1100;
+  const GUIDE_FADES_MS = 320;
+  const GUIDE_SEEN = "turned-the-day";
   const INK = [3, 5, 31];
   const WHITE = [255, 255, 255];
 
@@ -96,6 +103,7 @@
   let live = true;
   let frame = 0;
   let parts = null;
+  let guiding = false;
 
   function paint() {
     const sky = skyAt(hour);
@@ -111,7 +119,8 @@
     parts.doing.textContent = what;
     parts.dial.setAttribute("aria-valuenow", hour.toFixed(2));
     parts.dial.setAttribute("aria-valuetext", `${now} in Bangalore. ${what}`);
-    parts.hint.textContent = isDay(hour) ? "Drag the sun" : "Drag the moon";
+    // The cursor sits on the side of the sun or moon with more room for its words.
+    if (guiding !== "dragging") parts.guide.dataset.side = wrap(hour - SUNRISE) % (DAY_HOURS / 2) > DAY_HOURS / 4 ? "left" : "right";
     parts.back.parentElement.dataset.live = String(live);
     parts.back.disabled = live;
   }
@@ -127,7 +136,10 @@
   }
 
   // Turns the day from one hour to another. The distance can be more than a day or negative.
-  function turn(from, distance, ms, done) {
+  const easeOut = (p) => 1 - (1 - p) ** 4;
+  const easeInOut = (p) => (p < 0.5 ? 4 * p ** 3 : 1 - (2 - 2 * p) ** 3 / 2);
+
+  function turn(from, distance, ms, done, ease = easeOut) {
     stop();
     if (reduced.matches) {
       set(from + distance);
@@ -137,7 +149,7 @@
     const start = performance.now();
     const step = (now) => {
       const p = Math.min(1, Math.max(0, (now - start) / ms));
-      set(from + distance * (1 - (1 - p) ** 4));
+      set(from + distance * ease(p));
       if (p < 1) frame = requestAnimationFrame(step);
       else {
         frame = 0;
@@ -145,6 +157,48 @@
       }
     };
     frame = requestAnimationFrame(step);
+  }
+
+  const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+  const drag = (distance) => new Promise((resolve) => turn(hour, distance, GUIDE_DRAG_MS, resolve, easeInOut));
+
+  // The cursor comes in, drags the sun or moon along and back, then rests on it until someone drags.
+  async function showGuide() {
+    try {
+      if (sessionStorage.getItem(GUIDE_SEEN)) return;
+    } catch {}
+    const { guide } = parts;
+    guiding = "waiting";
+    guide.hidden = false;
+    if (reduced.matches) return;
+    guide.dataset.step = "away";
+    await wait(GUIDE_WAITS_MS);
+    if (!guiding) return;
+    guide.dataset.step = "here";
+    await wait(GUIDE_ARRIVES_MS);
+    if (!guiding) return;
+    guide.dataset.step = "hold";
+    await wait(GUIDE_PRESSES_MS);
+    if (!guiding) return;
+    guiding = "dragging";
+    // Drag away from the nearer horizon, so the cursor stays in the sky.
+    const ahead = guide.dataset.side === "left" ? -GUIDE_DRAG_HOURS : GUIDE_DRAG_HOURS;
+    await drag(ahead);
+    if (!guiding) return;
+    await drag(-ahead);
+    if (!guiding) return;
+    guiding = "waiting";
+    guide.dataset.step = "here";
+  }
+
+  function endGuide() {
+    try {
+      sessionStorage.setItem(GUIDE_SEEN, "yes");
+    } catch {}
+    if (!guiding) return;
+    guiding = false;
+    parts.guide.dataset.step = "gone";
+    setTimeout(() => (parts.guide.hidden = true), GUIDE_FADES_MS);
   }
 
   function backToNow() {
@@ -177,6 +231,7 @@
         if (event.button) return;
         event.preventDefault();
         stop();
+        endGuide();
         parts.dial.focus({ preventScroll: true, focusVisible: false });
         body.setPointerCapture(event.pointerId);
         last = angle(event);
@@ -224,6 +279,7 @@
       if (event.key === "Home" || event.key === "Escape") backToNow();
       else if (event.key in steps) {
         stop();
+        endGuide();
         live = false;
         set(hour + steps[event.key]);
       } else return;
@@ -253,7 +309,7 @@
       orbit: find("orbit"),
       time: find("time"),
       doing: find("doing"),
-      hint: find("hint"),
+      guide: find("guide"),
       back: find("back"),
       bodies: document.querySelectorAll("[data-body]"),
     };
@@ -265,7 +321,7 @@
       backToNow();
     });
     const now = bangalore().hour;
-    if (scrollY < innerHeight / 2 && !document.hidden) turn(now - OPENING_HOURS, OPENING_HOURS, OPENING_MS);
+    if (scrollY < innerHeight / 2 && !document.hidden) turn(now - OPENING_HOURS, OPENING_HOURS, OPENING_MS, showGuide);
     else paint();
     const followClock = () => {
       if (live && !frame) set(bangalore().hour);
