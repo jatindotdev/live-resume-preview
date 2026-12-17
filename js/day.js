@@ -13,7 +13,8 @@
   const CLOCK_REFRESH_MS = 10_000;
   const OPENING_MS = 2400;
   const OPENING_HOURS = 12;
-  const SETTLE_MS = 700;
+  const RETURN_MS = 500;
+  const RETURN_MS_PER_HOUR = 150;
   const SPIN_DECAY_PER_MS = 0.004;
   const SPIN_FASTEST = 0.012;
   const SPIN_STOPS_BELOW = 0.0002;
@@ -219,7 +220,7 @@
     if (distance > DAY_HOURS / 2) distance -= DAY_HOURS;
     if (distance < -DAY_HOURS / 2) distance += DAY_HOURS;
     live = true;
-    turn(hour, distance, SETTLE_MS);
+    turn(hour, distance, RETURN_MS + RETURN_MS_PER_HOUR * Math.abs(distance), undefined, easeGently);
   }
 
   function wireDrag() {
