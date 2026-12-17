@@ -34,7 +34,10 @@
           "when": "May 2026 to now",
           "where": "Bangalore, India",
           "points": [
-            "Building Headout's **B2B distribution layer**: the API, affiliate and agent channels that other companies use to sell its experiences."
+            "Building Headout's **B2B distribution layer**: the API, affiliate and agent channels that other companies use to sell its experiences.",
+            "Built the **[product itineraries API](https://partner.headout.com/docs/api-partner/v2/products/itineraries)**, so partners can show every stop, activity and meal on a trip before anyone books.",
+            "Built the internal dashboard for reviewing what partners ask the docs assistant.",
+            "Helped move partner sign-in from passwords to email links."
           ]
         },
         {
