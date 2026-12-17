@@ -1,5 +1,5 @@
 {
-  "name": "Jatin — Software Developer",
+  "name": "Jatin",
   "short_name": "Jatin",
   "icons": [
     {
@@ -13,7 +13,7 @@
       "type": "image/png"
     }
   ],
-  "theme_color": "#ece8df",
-  "background_color": "#ece8df",
+  "theme_color": "#060a3c",
+  "background_color": "#060a3c",
   "display": "standalone"
 }

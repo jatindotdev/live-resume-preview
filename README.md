@@ -1,57 +1,35 @@
-# Live Resume Preview
+# jatinkumar.dev
 
-A live preview of my resume using [pdf.js](https://mozilla.github.io/pdf.js/), so it can be shared as a link instead of a raw PDF file.
+My site. By day, software engineer at Headout. By night, small apps of my own.
 
-It's a fully static, **no-build** site: a single `index.html` plus a small ES module that renders the résumé PDF with the prebuilt `pdf.js` viewer component loaded from a pinned CDN. All served files live in `public/`, which Vercel serves at the site root.
+The top of the page is a day and night dial. It opens at the current time in Bangalore. Drag the sun or the moon to turn the day.
 
-## Preview
-<img width="3012" height="1886" alt="file-a32a389876ef7f3f7ccceb33a1a1c6cb" src="https://github.com/user-attachments/assets/39b7f6e4-55d7-4c99-97f8-a6f6ed236d56" />
+## Run it
 
-
-
-## Features
-
-- **Responsive**: pages refit to the viewport on resize.
-- **Selectable text & clickable links**: rendered by the `pdf.js` `PDFViewer` component.
-- **Download**: one-click download of the source PDF.
-
-## Project structure
-
-Everything is served from the repo root (`outputDirectory: "."`), so
-`css/viewer.css` is requested as `/css/viewer.css`, etc.
-
-```
-index.html             # page shell: <head> meta, header (theme + download), viewer container
-vercel.json            # static hosting config (no build; outputDirectory ".")
-css/viewer.css         # styling (full-width page, shadow, light/dark)
-js/viewer.mjs          # imports pdf.js from the CDN and renders /files/jatin-resume.pdf
-images/profile.png     # avatar + social preview image
-files/jatin-resume.pdf
-icons/                 # favicon set (favicon.ico, *.png)
-site.webmanifest       # PWA manifest
-```
-
-## Getting Started
-
-There is no build step or dependency install. Serve the project root with any
-static file server:
+Plain HTML, CSS and one script. No build, nothing to install.
 
 ```sh
-npx serve
-# or
-python3 -m http.server 8000
+bun serve.ts
 ```
 
-Then open the printed URL.
+Then open http://localhost:4321
 
-## Updating the resume
+## Where things are
 
-The resume is compiled from LaTeX (`jatin-resume.tex`). Drop the compiled PDF in as `files/jatin-resume.pdf` and commit. The `Update Resume` GitHub Action can also fetch a PDF from FlowCV into `files/jatin-resume.pdf` via `workflow_dispatch`.
+- `index.html`: the home page
+- `cv.html`: the résumé page, at `/cv`
+- `css/site.css`: shared styles and the dial's layout
+- `js/day.js`: the clock, the sky's colours and dragging
+- `images/apps/`: real captures of each app
+- `images/card.png`: the link preview
+- `files/jatin-resume.tex` and `.pdf`: the résumé download
+- `vercel.json`: clean URLs and security headers
 
-## License
+## Change the résumé
 
-This project is licensed under the MIT License.
+1. Edit `files/jatin-resume.tex` and compile it to `files/jatin-resume.pdf`.
+2. Make the same change in `cv.html`.
 
-## Contact
+## Credits
 
-For any inquiries or feedback, please reach out to [Jatin](mailto:heyjatinn@gmail.com).
+Type is [Anek Latin](https://github.com/EkType/Anek) by Ek Type, under the SIL Open Font License (`fonts/anek-latin-OFL.txt`).

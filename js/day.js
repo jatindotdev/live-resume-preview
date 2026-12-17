@@ -1,0 +1,276 @@
+// The day: one number, the hour in Bangalore (0 to 24), drives the sky, the sun and the moon.
+(() => {
+  const ZONE = "Asia/Kolkata";
+  const DAY_HOURS = 24;
+  const SUNRISE = 6;
+  const SUNSET = 18;
+  const WORK_STARTS = 10;
+  const WORK_ENDS = 19;
+  const KEY_STEP = 0.25;
+  const PAGE_STEP = 1;
+  const CLOCK_REFRESH_MS = 10_000;
+  const OPENING_MS = 1600;
+  const OPENING_HOURS = 14;
+  const SETTLE_MS = 700;
+  const SPIN_DECAY_PER_MS = 0.004;
+  const SPIN_FASTEST = 0.012;
+  const SPIN_STOPS_BELOW = 0.0002;
+  const INK = [3, 5, 31];
+  const WHITE = [255, 255, 255];
+
+  // The sky's colour at each hour. Between two hours it is a straight mix.
+  const SKY = [
+    [0, "#0a1a9c"],
+    [4.6, "#0a1a9c"],
+    [5.6, "#6a35d6"],
+    [6.3, "#ff9fb4"],
+    [7.6, "#ffc2cf"],
+    [9.2, "#a9dcff"],
+    [12, "#7fcbff"],
+    [15.8, "#97d5ff"],
+    [17.2, "#ffb54a"],
+    [18.1, "#ff6238"],
+    [18.9, "#8a1fb0"],
+    [20, "#0b3fdc"],
+    [24, "#0a1a9c"],
+  ].map(([hour, hex]) => [hour, [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16))]);
+
+  const root = document.documentElement;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const wrap = (hour) => ((hour % DAY_HOURS) + DAY_HOURS) % DAY_HOURS;
+  const isDay = (hour) => hour >= SUNRISE && hour < SUNSET;
+
+  function bangalore() {
+    const parts = Object.fromEntries(
+      new Intl.DateTimeFormat("en-US", {
+        timeZone: ZONE,
+        weekday: "short",
+        hour: "numeric",
+        minute: "numeric",
+        hourCycle: "h23",
+      })
+        .formatToParts(new Date())
+        .map((part) => [part.type, part.value]),
+    );
+    return {
+      hour: Number(parts.hour) + Number(parts.minute) / 60,
+      weekend: parts.weekday === "Sat" || parts.weekday === "Sun",
+    };
+  }
+
+  function skyAt(hour) {
+    const next = SKY.findIndex(([at]) => at > hour);
+    const [fromHour, from] = SKY[next - 1];
+    const [toHour, to] = SKY[next];
+    const mix = (hour - fromHour) / (toHour - fromHour);
+    return from.map((channel, i) => Math.round(channel + (to[i] - channel) * mix));
+  }
+
+  function luminance(rgb) {
+    const [r, g, b] = rgb.map((channel) => {
+      const c = channel / 255;
+      return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  }
+
+  function contrast(a, b) {
+    const [light, dark] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+    return (light + 0.05) / (dark + 0.05);
+  }
+
+  function clock(hour) {
+    const minutes = Math.round(hour * 60) % (DAY_HOURS * 60);
+    const h = Math.floor(minutes / 60);
+    return `${h % 12 || 12}:${String(minutes % 60).padStart(2, "0")} ${h < 12 ? "am" : "pm"}`;
+  }
+
+  function doing(hour, weekend) {
+    if (hour >= 1 && hour < 8) return "Probably asleep.";
+    if (!weekend && hour >= 8 && hour < WORK_STARTS) return "Probably not at my desk yet.";
+    if (!weekend && hour >= WORK_STARTS && hour < WORK_ENDS) return "Probably at work.";
+    return "Probably making an app.";
+  }
+
+  let hour = bangalore().hour;
+  let live = true;
+  let frame = 0;
+  let parts = null;
+
+  function paint() {
+    const sky = skyAt(hour);
+    const ink = contrast(sky, INK) >= contrast(sky, WHITE) ? INK : WHITE;
+    root.style.setProperty("--hour", hour.toFixed(4));
+    root.style.setProperty("--sky", `rgb(${sky})`);
+    root.style.setProperty("--on-sky", `rgb(${ink})`);
+    root.dataset.part = isDay(hour) ? "day" : "night";
+    if (!parts) return;
+    const now = clock(hour);
+    const what = doing(hour, bangalore().weekend);
+    parts.time.textContent = now;
+    parts.doing.textContent = what;
+    parts.dial.setAttribute("aria-valuenow", hour.toFixed(2));
+    parts.dial.setAttribute("aria-valuetext", `${now} in Bangalore. ${what}`);
+    parts.hint.textContent = isDay(hour) ? "Drag the sun" : "Drag the moon";
+    parts.back.parentElement.dataset.live = String(live);
+    parts.back.disabled = live;
+  }
+
+  function stop() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+  }
+
+  function set(next) {
+    hour = wrap(next);
+    paint();
+  }
+
+  // Turns the day from one hour to another. The distance can be more than a day or negative.
+  function turn(from, distance, ms, done) {
+    stop();
+    if (reduced.matches) {
+      set(from + distance);
+      done?.();
+      return;
+    }
+    const start = performance.now();
+    const step = (now) => {
+      const p = Math.min(1, Math.max(0, (now - start) / ms));
+      set(from + distance * (1 - (1 - p) ** 4));
+      if (p < 1) frame = requestAnimationFrame(step);
+      else {
+        frame = 0;
+        done?.();
+      }
+    };
+    frame = requestAnimationFrame(step);
+  }
+
+  function backToNow() {
+    const target = bangalore().hour;
+    let distance = target - hour;
+    if (distance > DAY_HOURS / 2) distance -= DAY_HOURS;
+    if (distance < -DAY_HOURS / 2) distance += DAY_HOURS;
+    live = true;
+    turn(hour, distance, SETTLE_MS);
+  }
+
+  function wireDrag() {
+    let last = 0;
+    let lastTime = 0;
+    let speed = 0;
+    const angle = (event) => {
+      const box = parts.orbit.getBoundingClientRect();
+      const x = (box.left + box.width / 2 - event.clientX) / (box.width / 2);
+      const y = (box.bottom - event.clientY) / box.height;
+      return Math.atan2(y, x);
+    };
+    const spin = (then) => (now) => {
+      const ms = now - then;
+      speed *= Math.exp(-SPIN_DECAY_PER_MS * ms);
+      set(hour + speed * ms);
+      frame = Math.abs(speed) > SPIN_STOPS_BELOW ? requestAnimationFrame(spin(now)) : 0;
+    };
+    for (const body of parts.bodies) {
+      body.addEventListener("pointerdown", (event) => {
+        if (event.button) return;
+        event.preventDefault();
+        stop();
+        parts.dial.focus({ preventScroll: true, focusVisible: false });
+        body.setPointerCapture(event.pointerId);
+        last = angle(event);
+        lastTime = event.timeStamp;
+        speed = 0;
+        root.dataset.dragging = "";
+      });
+      body.addEventListener("pointermove", (event) => {
+        if (!body.hasPointerCapture(event.pointerId)) return;
+        const at = angle(event);
+        let delta = at - last;
+        if (delta > Math.PI) delta -= 2 * Math.PI;
+        if (delta < -Math.PI) delta += 2 * Math.PI;
+        if (!delta) return;
+        const hours = (delta * (DAY_HOURS / 2)) / Math.PI;
+        const fresh = hours / Math.max(8, event.timeStamp - lastTime);
+        speed = Math.max(-SPIN_FASTEST, Math.min(SPIN_FASTEST, fresh));
+        last = at;
+        lastTime = event.timeStamp;
+        live = false;
+        set(hour + hours);
+      });
+      const release = (event) => {
+        if (!("dragging" in root.dataset)) return;
+        delete root.dataset.dragging;
+        const paused = event.timeStamp - lastTime > 80;
+        if (live || paused || reduced.matches) return;
+        frame = requestAnimationFrame(spin(performance.now()));
+      };
+      body.addEventListener("pointerup", release);
+      body.addEventListener("pointercancel", release);
+    }
+  }
+
+  function wireKeys() {
+    const steps = {
+      ArrowRight: KEY_STEP,
+      ArrowUp: KEY_STEP,
+      ArrowLeft: -KEY_STEP,
+      ArrowDown: -KEY_STEP,
+      PageUp: PAGE_STEP,
+      PageDown: -PAGE_STEP,
+    };
+    parts.dial.addEventListener("keydown", (event) => {
+      if (event.key === "Home" || event.key === "Escape") backToNow();
+      else if (event.key in steps) {
+        stop();
+        live = false;
+        set(hour + steps[event.key]);
+      } else return;
+      event.preventDefault();
+    });
+  }
+
+  // Each app picture is a pair of real captures. The button swaps them.
+  function wirePictures() {
+    for (const button of document.querySelectorAll("[data-swap]")) {
+      const picture = document.getElementById(button.dataset.swap);
+      const [before, after] = [button.textContent, button.dataset.after];
+      button.hidden = false;
+      button.addEventListener("click", () => {
+        const on = picture.toggleAttribute("data-on");
+        button.querySelector("[data-label]").textContent = on ? after : before.trim();
+      });
+    }
+  }
+
+  paint();
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const find = (name) => document.querySelector(`[data-${name}]`);
+    parts = {
+      dial: find("dial"),
+      orbit: find("orbit"),
+      time: find("time"),
+      doing: find("doing"),
+      hint: find("hint"),
+      back: find("back"),
+      bodies: document.querySelectorAll("[data-body]"),
+    };
+    wireDrag();
+    wireKeys();
+    wirePictures();
+    parts.back.addEventListener("click", () => {
+      parts.dial.focus({ preventScroll: true, focusVisible: false });
+      backToNow();
+    });
+    const now = bangalore().hour;
+    if (scrollY < innerHeight / 2 && !document.hidden) turn(now - OPENING_HOURS, OPENING_HOURS, OPENING_MS);
+    else paint();
+    const followClock = () => {
+      if (live && !frame) set(bangalore().hour);
+    };
+    setInterval(followClock, CLOCK_REFRESH_MS);
+    document.addEventListener("visibilitychange", followClock);
+  });
+})();
