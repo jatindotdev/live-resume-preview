@@ -37,7 +37,7 @@
             "Building Headout's **B2B distribution layer**: the API, affiliate and agent channels that other companies sell through.",
             "Built the **[product itineraries API](https://partner.headout.com/docs/api-partner/v2/products/itineraries)**, so partners can show every stop, activity and meal on a trip.",
             "Built the internal dashboard for reviewing what partners ask the docs assistant.",
-            "Helped move partner sign-in from passwords to email links."
+            "Built most of the backend for the new partner signup flow."
           ]
         },
         {
@@ -47,9 +47,9 @@
           "when": "May 2025 to May 2026",
           "where": "Bangalore, India",
           "points": [
-            "Shipped **Creator Monetary Campaigns** and the **Opportunities Dashboard** end to end: referral campaigns, wallet credits and partner application reviews.",
+            "Built the backend for **creator campaigns and opportunities**: referral campaigns, wallet credits and applications.",
             "Automated partner onboarding with a **Salesforce CRM** integration and affiliate terms in **Spotdraft**.",
-            "Built **[partner.headout.com/docs](https://partner.headout.com/docs)** with an API playground, an AI assistant and integration guides.",
+            "Largest contributor to **[partner.headout.com/docs](https://partner.headout.com/docs)**, with an API playground, an AI assistant and integration guides.",
             "Extended the campaign system to give B2B partners their own campaign URLs."
           ]
         },
