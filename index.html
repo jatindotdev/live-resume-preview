@@ -1,167 +1,161 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jatin: software engineer by day, small apps by night</title>
-<meta name="description" content="By day I'm a software engineer at Headout. By night I make small apps: Splito, Drop, Pane, Device and Keys.">
-<link rel="canonical" href="https://jatinkumar.dev/">
-<meta name="theme-color" content="#060a3c">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Jatin">
-<meta property="og:title" content="Jatin">
-<meta property="og:description" content="By day, software engineer at Headout. By night, small apps of my own.">
-<meta property="og:url" content="https://jatinkumar.dev/">
-<meta property="og:image" content="https://jatinkumar.dev/images/card.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Jatin, as the moon over a blue night sky.">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:creator" content="@jatinloll">
-<link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/icons/favicon-32x32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
-<link rel="manifest" href="/site.webmanifest">
-<link rel="preload" href="/fonts/anek-latin-v11-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/images/jatin.webp" as="image" type="image/webp">
-<link rel="stylesheet" href="/css/site.css">
-<link rel="expect" href="#made" blocking="render">
-<link rel="prefetch" href="/cv">
-<script src="/js/move.js"></script>
-<script src="/js/day.js"></script>
-</head>
-<body>
-<a class="skip" href="#made">Skip to what I've made</a>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Software Developer" />
+    <title>Sam Rivera: résumé</title>
 
-<header class="hero">
-  <div class="bar">
-    <a href="mailto:heyjatinn@gmail.com">Email</a>
-    <nav aria-label="Elsewhere">
-      <a href="/cv">Résumé</a>
-      <a href="https://github.com/jatindotdev">GitHub</a>
-      <a href="https://x.com/jatinloll">X</a>
-    </nav>
-  </div>
+    <!-- Resolve theme before paint (no flash). Choice is system|light|dark;
+         "system" follows the OS preference. data-theme drives colours,
+         data-theme-choice drives which toggle icon shows. -->
+    <script>
+      (function () {
+        try {
+          var r = document.documentElement;
+          var choice = localStorage.getItem("theme") || "system";
+          var resolved =
+            choice === "system"
+              ? matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light"
+              : choice;
+          r.dataset.theme = resolved;
+          r.dataset.themeChoice = choice;
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preload" href="/images/profile.svg" as="image" />
+    <link rel="preload" href="/files/resume.pdf" as="fetch" crossorigin />
 
-  <div class="sky">
-    <div class="dial" data-dial role="slider" tabindex="0" aria-label="Time of day" aria-valuemin="0" aria-valuemax="24" aria-valuenow="21" aria-valuetext="9:00 pm in Bangalore">
-      <ul class="hours" aria-hidden="true">
-        <li class="end" style="--at:6">6</li><li style="--at:7">7</li><li style="--at:8">8</li><li style="--at:9">9</li><li style="--at:10">10</li><li style="--at:11">11</li><li style="--at:12">12</li><li style="--at:13">1</li><li style="--at:14">2</li><li style="--at:15">3</li><li style="--at:16">4</li><li style="--at:17">5</li><li class="end" style="--at:18">6</li>
-      </ul>
-      <div class="orbit" data-orbit>
-        <div class="body sun" data-body data-move="photo"></div>
-        <div class="body moon" data-body data-move="photo"><img src="/images/jatin.webp" width="667" height="667" alt="" draggable="false"></div>
-        <div class="guide" data-guide hidden aria-hidden="true"><div class="hand"><i class="finger"></i><svg class="arrow" viewBox="0 0 32 32" width="38" height="38"><path d="M6.2 3.4 27 13.1c1.7.8 1.5 3.2-.3 3.7l-8.3 2.2a2 2 0 0 0-1.4 1.3l-2.7 8.1c-.6 1.8-3.1 1.9-3.8.1L3.5 6.1C2.800 4.400 4.500 2.600 6.200 3.400Z"/></svg><span class="tag">Drag me</span></div></div>
+    <!-- Typefaces: Fraunces (display serif wordmark) + Hanken Grotesk (UI). -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Hanken+Grotesk:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- OpenGraph tags -->
+    <meta name="og:title" content="Sam Rivera: résumé" />
+    <meta property="og:title" content="Sam Rivera: résumé" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en" />
+    <meta property="og:description" content="Software Developer" />
+    <meta property="og:site_name" content="Sam Rivera" />
+
+    <!-- Twitter tags -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Sam Rivera: résumé" />
+    <meta name="twitter:description" content="Software Developer" />
+
+    <meta name="theme-color" content="#ece8df" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/pdfjs-dist@6.0.227/web/pdf_viewer.css"
+    />
+    <link rel="stylesheet" href="/css/viewer.css" />
+  </head>
+
+  <body>
+    <!-- Header is fixed to the top, outside the scroll container, so it stays
+         pinned and is never dragged when the page scrolls or zooms. -->
+    <header>
+      <div class="header__inner">
+        <a class="brand" href="/" aria-label="Home">
+          <span class="brand__avatar">
+            <img src="/images/profile.svg" alt="" width="40" height="40" />
+          </span>
+          <span class="brand__text">
+            <span class="brand__name">Sam Rivera</span>
+            <span class="brand__role">Software&nbsp;Developer</span>
+          </span>
+        </a>
+
+        <div class="actions">
+          <button
+            class="icon-btn theme-toggle"
+            type="button"
+            aria-label="Colour theme"
+            title="Theme"
+          >
+            <svg
+              class="icon-system"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect x="2" y="3" width="20" height="14" rx="2" />
+              <path d="M8 21h8M12 17v4" />
+            </svg>
+            <svg
+              class="icon-moon"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+            <svg
+              class="icon-sun"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
+              />
+            </svg>
+          </button>
+
+          <a
+            class="icon-btn"
+            href="/files/resume.pdf"
+            download="resume.pdf"
+            title="Download résumé"
+            aria-label="Download résumé"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M12 3v13m0 0l4-4.375M12 16l-4-4.375M15 21H9c-2.828 0-4.243 0-5.121-.879C3 19.243 3 17.828 3 15m18 0c0 2.828 0 4.243-.879 5.121c-.3.3-.662.498-1.121.628"
+              />
+            </svg>
+          </a>
+        </div>
       </div>
+    </header>
+
+    <div id="viewerContainer">
+      <div id="viewer" class="pdfViewer"></div>
     </div>
-  </div>
 
-  <div class="intro">
-    <h1 class="wide" data-move="name">Jatin</h1>
-    <p><span class="by-day">By day, software engineer at Headout.</span> <span class="by-night">By night, small apps of my own.</span></p>
-  </div>
-
-  <div class="ground">
-    <div class="now">
-      <p class="time" data-time>9:00 pm</p>
-      <div class="what"><span class="doing">In Bangalore. <span data-doing>Probably making an app.</span></span>
-        <span class="turn" data-live="true"><button type="button" data-back disabled>Back to now</button></span></div>
-    </div>
-    <a class="go" href="#made">See what I've made</a>
-  </div>
-</header>
-
-<main>
-<section class="band nights" id="made" aria-labelledby="made-title">
-  <h2 class="wide" id="made-title">By night</h2>
-  <p class="lead">I build apps in my free time. These five are out in the world.</p>
-
-  <div class="street">
-    <article class="app phone splito" style="--lot:#6a4fd0">
-      <div class="stand"><div class="shot bare"><img src="/images/apps/splito@2x.webp" srcset="/images/apps/splito@2x.webp 2x, /images/apps/splito@3x.webp 3x" width="250" height="440" alt="Splito showing a ₹4,860 dinner, split by what each person ate"></div></div>
-      <div class="about">
-        <div class="title"><img src="/images/apps/splito-icon.png" width="168" height="168" alt=""><h3>Splito</h3></div>
-        <p>I asked on X for a Splitwise alternative with less manual entry. Then I started building one.</p>
-        <div class="links"><a href="https://apps.apple.com/app/id6820949431">App Store</a><a href="https://niduslabs.dev/splito">About Splito</a></div>
-      </div>
-    </article>
-
-    <article class="app window drop" style="--lot:#3f6b3b">
-      <div class="stand"><div class="shot" id="drop-shot" style="--x:87%;--y:87%;--x2:9%"><img loading="lazy" src="/images/apps/drop-ready.webp" width="800" height="504" alt="Drop offering to install Pane"><img loading="lazy" src="/images/apps/drop-done.webp" width="800" height="504" alt="Drop after installing Pane in Applications"></div></div>
-      <div class="about">
-        <div class="title"><img src="/images/apps/drop-icon.png" width="168" height="168" alt=""><h3>Drop</h3></div>
-        <p>Installs a Mac app straight from its .dmg. No mounting, no dragging, no ejecting.</p>
-        <div class="links"><button type="button" data-swap="drop-shot" hidden><span class="flip"><span>Press Install</span><span aria-hidden="true">Undo</span></span></button><a href="https://niduslabs.dev/drop">Get Drop</a></div>
-      </div>
-    </article>
-
-    <article class="app phone" style="--lot:#1f7a66">
-      <div class="stand"><div class="shot" id="pane-shot" style="--x:50%;--y:79%"><img loading="lazy" src="/images/apps/pane-plain@2x.webp" srcset="/images/apps/pane-plain@2x.webp 2x, /images/apps/pane-plain@3x.webp 3x" width="250" height="440" alt="An Android emulator inside a Pane window"><img loading="lazy" src="/images/apps/pane-inspect@2x.webp" srcset="/images/apps/pane-inspect@2x.webp 2x, /images/apps/pane-inspect@3x.webp 3x" width="250" height="440" alt="Pane measuring a row on the emulator's screen"></div></div>
-      <div class="about">
-        <div class="title"><img src="/images/apps/pane-icon.png" width="168" height="168" alt=""><h3>Pane</h3></div>
-        <p>The Android emulator in a clean Mac window. It measures anything on the screen.</p>
-        <div class="links"><button type="button" data-swap="pane-shot" hidden><span class="flip"><span>Measure a row</span><span aria-hidden="true">Stop measuring</span></span></button><a href="https://niduslabs.dev/pane">Get Pane</a></div>
-      </div>
-    </article>
-
-    <article class="app phone" style="--lot:#0b3fdc">
-      <div class="stand"><div class="shot bare" id="device-shot" style="--x:84%;--y:48.5%"><img loading="lazy" src="/images/apps/device-off@2x.webp" srcset="/images/apps/device-off@2x.webp 2x, /images/apps/device-off@3x.webp 3x" width="250" height="440" alt="iOS Settings with a switch off"><img loading="lazy" src="/images/apps/device-on@2x.webp" srcset="/images/apps/device-on@2x.webp 2x, /images/apps/device-on@3x.webp 3x" width="250" height="440" alt="The same switch, turned on"></div></div>
-      <div class="about">
-        <div class="title"><img src="/images/apps/device-icon.svg" width="168" height="168" alt=""><h3>Device</h3></div>
-        <p>Gives a coding agent a phone. One small CLI that taps, types and scrolls simulators.</p>
-        <div class="links"><button type="button" data-swap="device-shot" hidden><span class="flip"><span>Tap the switch</span><span aria-hidden="true">Tap it back</span></span></button><a href="https://niduslabs.dev/device">Get Device</a></div>
-      </div>
-    </article>
-
-    <article class="app phone keys" style="--lot:#b4521f">
-      <div class="stand"><div class="shot"><img loading="lazy" src="/images/apps/keys-dark.webp" width="1600" height="1000" alt="Keys showing an App Store Connect key, with sample data"></div></div>
-      <div class="about">
-        <div class="title"><img src="/images/apps/keys-icon.svg" width="168" height="168" alt=""><h3>Keys</h3></div>
-        <p>A vault that knows what a .p8 is and when it expires. Encrypted, on your own Cloudflare account.</p>
-        <div class="links"><a href="https://github.com/jatindotdev/keys">Host your own</a></div>
-      </div>
-    </article>
-  </div>
-
-  <p class="studio">Splito, Drop, Pane and Device come from <a href="https://niduslabs.dev">Nidus Labs</a>, my one-person studio.</p>
-</section>
-
-<section class="band days" aria-labelledby="day-title">
-  <h2 class="wide" id="day-title">By day</h2>
-  <p class="lead">I'm a software engineer at <a href="https://www.headout.com">Headout</a>, in Bangalore. I work on the part that lets other companies sell its experiences: the API, affiliates and agents.</p>
-
-  <ul class="work">
-    <li><h3>Partner docs</h3><p>The guides and API playground at <a href="https://partner.headout.com/docs">partner.headout.com/docs</a></p></li>
-    <li><h3>Creator campaigns</h3><p>The backend for referral campaigns, wallet credits and creator applications.</p></li>
-    <li><h3>Partner onboarding</h3><p>Salesforce integration, and affiliate terms that get accepted without paperwork.</p></li>
-  </ul>
-
-  <div class="log">
-    <h2>So far</h2>
-    <dl>
-      <div><dt>Dec 2026</dt><dd>Splito reached the App Store. Device had its first release.</dd></div>
-      <div><dt>Nov 2026</dt><dd>Drop and Pane 1.0, on the same day.</dd></div>
-      <div><dt>May 2026</dt><dd>Full-time at Headout. Finished my B.Tech at SRM, Chennai.</dd></div>
-      <div><dt>Feb 2026</dt><dd><a href="https://github.com/jatindotdev/loop">Loop</a>, an iPhone app that plays only the part of a song you love.</dd></div>
-      <div><dt>May 2025</dt><dd>Joined Headout as an intern.</dd></div>
-      <div><dt>Apr 2024</dt><dd>A year at Emendo, building an app for contractors to track materials.</dd></div>
-      <div><dt>Sep 2023</dt><dd>First internship, at Climec Labs. An app that runs air purifiers.</dd></div>
-    </dl>
-    <p><a href="/cv">Read the full résumé</a></p>
-  </div>
-</section>
-</main>
-
-<footer class="band hi">
-  <h2 class="wide">Say hi</h2>
-  <a class="mail" href="mailto:heyjatinn@gmail.com">heyjatinn@gmail.com</a>
-  <ul>
-    <li><a href="https://cal.com/jatin/chit-chat">Book a chat</a></li>
-    <li><a href="https://x.com/jatinloll">X</a></li>
-    <li><a href="https://github.com/jatindotdev">GitHub</a></li>
-    <li><a href="https://linkedin.com/in/jatinnkumar">LinkedIn</a></li>
-    <li><a href="/cv">Résumé</a></li>
-  </ul>
-</footer>
-</body>
+    <script type="module" src="/js/viewer.mjs"></script>
+  </body>
 </html>
