@@ -9,8 +9,8 @@
   const KEY_STEP = 0.25;
   const PAGE_STEP = 1;
   const CLOCK_REFRESH_MS = 10_000;
-  const OPENING_MS = 1600;
-  const OPENING_HOURS = 14;
+  const OPENING_MS = 3400;
+  const OPENING_HOURS = 12;
   const SETTLE_MS = 700;
   const SPIN_DECAY_PER_MS = 0.004;
   const SPIN_FASTEST = 0.012;
@@ -99,7 +99,8 @@
     return "Probably making an app.";
   }
 
-  let hour = bangalore().hour;
+  // The first frame is already where the opening turn starts, so the sky never jumps.
+  let hour = wrap(bangalore().hour - (reduced.matches ? 0 : OPENING_HOURS));
   let live = true;
   let frame = 0;
   let parts = null;
@@ -137,6 +138,7 @@
 
   // Turns the day from one hour to another. The distance can be more than a day or negative.
   const easeOut = (p) => 1 - (1 - p) ** 4;
+  const easeGently = (p) => (1 - Math.cos(Math.PI * p)) / 2;
   const easeInOut = (p) => (p < 0.5 ? 4 * p ** 3 : 1 - (2 - 2 * p) ** 3 / 2);
 
   function turn(from, distance, ms, done, ease = easeOut) {
@@ -321,8 +323,8 @@
       backToNow();
     });
     const now = bangalore().hour;
-    if (scrollY < innerHeight / 2 && !document.hidden) turn(now - OPENING_HOURS, OPENING_HOURS, OPENING_MS, showGuide);
-    else paint();
+    if (scrollY < innerHeight / 2 && !document.hidden) turn(now - OPENING_HOURS, OPENING_HOURS, OPENING_MS, showGuide, easeGently);
+    else set(now);
     const followClock = () => {
       if (live && !frame) set(bangalore().hour);
     };
